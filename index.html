@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Vishwakarma Mangal Karyalay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Josefin+Sans:wght@300;400;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C97A;
+      --gold-pale:   #F5E8C0;
+      --amber:       #D4860A;
+      --maroon:      #7B1D2E;
+      --maroon-dark: #4E0F1C;
+      --cream:       #FDF6ED;
+      --text-dark:   #2A1A0E;
+      --text-mid:    #5C3D25;
+      --glass-bg:    rgba(20, 8, 3, 0.52);
+      --glass-border:rgba(201, 168, 76, 0.35);
+      --shadow-gold: 0 8px 40px rgba(201,168,76,0.22);
+    }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--maroon-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      background: rgba(15, 5, 2, 0.75);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background 0.4s;
+    }
+    nav.scrolled { background: rgba(78, 15, 28, 0.95); }
+
+    .nav-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo span.om {
+      font-size: 1.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(245,232,192,0.82);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+      background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: var(--gold-light) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 2px;
+      border: 1px solid var(--gold) !important;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.15em !important;
+      transition: background 0.3s, box-shadow 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--maroon) !important; box-shadow: 0 0 18px rgba(201,168,76,0.4) !important; }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px;
+    }
+    .hamburger span {
+      display: block; width: 26px; height: 2px;
+      background: var(--gold-light);
+      transition: all 0.3s;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 650px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Background layers */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80')
+        center/cover no-repeat;
+      transform: scale(1.08);
+      animation: heroZoom 22s ease-in-out infinite alternate;
+      filter: brightness(0.55) saturate(1.1);
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.14); }
+    }
+
+    /* Diagonal colour washes */
+    .hero-wash {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg,
+          rgba(78,15,28,0.72) 0%,
+          transparent 45%,
+          transparent 55%,
+          rgba(26,10,5,0.82) 100%);
+    }
+
+    /* Horizontal blurred glass strip */
+    .hero-glass-strip {
+      position: absolute;
+      left: 0; right: 0;
+      top: 50%; transform: translateY(-50%);
+      height: 320px;
+      background: rgba(15, 5, 2, 0.42);
+      backdrop-filter: blur(22px) saturate(1.4);
+      -webkit-backdrop-filter: blur(22px) saturate(1.4);
+      border-top: 1px solid rgba(201,168,76,0.28);
+      border-bottom: 1px solid rgba(201,168,76,0.28);
+    }
+
+    /* Feathered fade edges on strip */
+    .hero-glass-strip::before,
+    .hero-glass-strip::after {
+      content: '';
+      position: absolute; left: 0; right: 0; height: 80px;
+      pointer-events: none;
+    }
+    .hero-glass-strip::before {
+      top: 0;
+      background: linear-gradient(to bottom, transparent, rgba(15,5,2,0.42));
+      transform: translateY(-100%);
+    }
+    .hero-glass-strip::after {
+      bottom: 0;
+      background: linear-gradient(to top, transparent, rgba(15,5,2,0.42));
+      transform: translateY(100%);
+    }
+
+    /* Ornamental lines flanking strip */
+    .hero-ornament-line {
+      position: absolute;
+      left: 6%; right: 6%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-ornament-line.top { top: calc(50% - 162px); }
+    .hero-ornament-line.bot { top: calc(50% + 162px); }
+
+    /* Hero content */
+    .hero-content {
+      position: relative; z-index: 10;
+      text-align: center;
+      padding: 0 5%;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.4rem;
+      opacity: 0; animation: fadeUp 0.9s 0.3s forwards;
+    }
+    .hero-badge::before, .hero-badge::after {
+      content: '';
+      display: inline-block; width: 40px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 5.5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: #fff;
+      text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+      margin-bottom: 0.3rem;
+      opacity: 0; animation: fadeUp 0.9s 0.55s forwards;
+    }
+    .hero-title .highlight {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--amber));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero-divider {
+      width: 70px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1rem auto;
+      opacity: 0; animation: fadeUp 0.9s 0.75s forwards;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.4vw, 1.35rem);
+      font-style: italic;
+      color: rgba(245,232,192,0.88);
+      letter-spacing: 0.04em;
+      margin-bottom: 2.4rem;
+      opacity: 0; animation: fadeUp 0.9s 0.95s forwards;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.9s 1.15s forwards;
+    }
+
+    .btn-primary {
+      padding: 0.85rem 2.2rem;
+      background: linear-gradient(135deg, var(--maroon), #9B2235);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.35s;
+      box-shadow: 0 6px 30px rgba(123,29,46,0.5);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #9B2235, var(--maroon));
+      box-shadow: 0 8px 40px rgba(201,168,76,0.35), 0 0 0 2px var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      padding: 0.85rem 2.2rem;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(8px);
+      color: var(--gold-light);
+      border: 1px solid rgba(201,168,76,0.55);
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.35s;
+    }
+    .btn-outline:hover {
+      background: rgba(201,168,76,0.15);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      opacity: 0; animation: fadeIn 1s 2s forwards;
+      z-index: 10;
+    }
+    .scroll-hint span {
+      font-size: 0.62rem; letter-spacing: 0.2em;
+      color: rgba(245,232,192,0.55); text-transform: uppercase;
+    }
+    .scroll-dot {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollDrop 2s 2.5s infinite;
+    }
+    @keyframes scrollDrop {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 90px 8%; }
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.7rem;
+    }
+    .section-tag::before {
+      content: '';
+      display: inline-block; width: 28px; height: 1px; background: var(--amber);
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 600;
+      color: var(--maroon-dark);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .section-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--amber));
+      margin: 1rem 0 2rem;
+      border-radius: 1px;
+    }
+    .centered { text-align: center; }
+    .centered .section-tag { justify-content: center; }
+    .centered .section-tag::before { display: none; }
+    .centered .section-divider { margin: 1rem auto 2rem; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .about-img-stack {
+      position: relative; height: 480px;
+    }
+    .about-img-main {
+      position: absolute; top: 0; left: 0;
+      width: 80%; height: 88%;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(123,29,46,0.18);
+      border: 3px solid var(--cream);
+    }
+    .about-img-accent {
+      position: absolute; bottom: 0; right: 0;
+      width: 54%; height: 52%;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 4px solid var(--cream);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.22);
+    }
+    .about-frame {
+      position: absolute; top: -18px; left: -18px;
+      width: 68%; height: 60%;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .about-stats {
+      display: flex; gap: 2rem; margin-top: 2.5rem;
+    }
+    .stat {
+      text-align: center;
+      padding: 1rem 1.4rem;
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      border-radius: 4px;
+      border: 1px solid rgba(201,168,76,0.3);
+      flex: 1;
+    }
+    .stat-num {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(245,232,192,0.65);
+    }
+
+    .about-text p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 1.1rem;
+    }
+
+    /* ─── SERVICES ─── */
+    #services {
+      background: linear-gradient(160deg, var(--maroon-dark) 0%, #2E0A14 100%);
+      position: relative; overflow: hidden;
+    }
+    #services::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    #services .section-title { color: var(--gold-light); }
+    #services .section-tag { color: var(--gold); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .service-card {
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 6px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      transition: all 0.4s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.07), transparent);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .service-card:hover { border-color: rgba(201,168,76,0.6); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .service-card:hover::before { opacity: 1; }
+
+    .svc-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+      filter: drop-shadow(0 0 10px rgba(201,168,76,0.4));
+    }
+    .svc-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem; font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 0.7rem;
+    }
+    .svc-desc {
+      font-size: 0.8rem; line-height: 1.7;
+      color: rgba(245,232,192,0.6);
+    }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--cream); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 200px);
+      gap: 10px;
+      margin-top: 1rem;
+    }
+    .g-item {
+      position: relative; overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #1a0a0a;
+    }
+    .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .g-item:nth-child(5) { grid-column: span 2; }
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.4s;
+    }
+    .g-item:hover img { transform: scale(1.08); filter: brightness(0.72); }
+    .g-item .g-overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.4s;
+      background: linear-gradient(135deg, rgba(78,15,28,0.6), rgba(15,5,2,0.5));
+    }
+    .g-item:hover .g-overlay { opacity: 1; }
+    .g-overlay span {
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.92);
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 4px; box-shadow: 0 0 60px rgba(0,0,0,0.8); }
+    .lb-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      color: var(--gold-light); font-size: 2rem;
+      cursor: pointer; line-height: 1;
+    }
+
+    /* ─── FACILITIES ─── */
+    #facilities {
+      background: linear-gradient(135deg, #FDF6ED, #F8EDD6);
+    }
+    .fac-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .fac-card {
+      background: #fff;
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 4px 24px rgba(123,29,46,0.08);
+      transition: all 0.35s;
+    }
+    .fac-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(123,29,46,0.16);
+      border-bottom-color: var(--maroon);
+    }
+    .fac-icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+    .fac-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem; font-weight: 600;
+      color: var(--maroon-dark);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+    .fac-desc { font-size: 0.78rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials {
+      background: linear-gradient(160deg, var(--maroon-dark), #3D0F1E);
+      overflow: hidden; position: relative;
+    }
+    #testimonials .section-title { color: var(--gold-light); }
+    #testimonials .section-tag { color: var(--gold); }
+    #testimonials .section-divider { margin-left: auto; margin-right: auto; }
+
+    .testi-track {
+      display: flex; gap: 1.5rem;
+      animation: testiScroll 28s linear infinite;
+      width: max-content;
+      margin-top: 1rem;
+    }
+    .testi-track:hover { animation-play-state: paused; }
+
+    @keyframes testiScroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .testi-card {
+      width: 320px; flex-shrink: 0;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+    .testi-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic;
+      color: rgba(245,232,192,0.8);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .testi-quote::before { content: '"'; font-size: 2rem; color: var(--gold); line-height: 0; vertical-align: -0.5rem; margin-right: 4px; }
+    .testi-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .testi-event { font-size: 0.7rem; color: rgba(245,232,192,0.45); margin-top: 2px; }
+    .testi-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--cream); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; margin-top: 1rem;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.4rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .c-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 16px rgba(123,29,46,0.3);
+    }
+    .c-label {
+      font-size: 0.68rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 2px;
+    }
+    .c-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; color: var(--text-dark);
+    }
+    .c-val a { color: inherit; text-decoration: none; }
+    .c-val a:hover { color: var(--maroon); }
+
+    .whatsapp-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      background: #25D366;
+      color: #fff;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      margin-top: 0.5rem;
+      transition: all 0.3s;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.3);
+      width: fit-content;
+    }
+    .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37,211,102,0.45); }
+
+    .map-wrap {
+      border-radius: 8px; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+      border: 3px solid var(--cream);
+      height: 320px;
+    }
+    .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.85rem 1.1rem;
+      background: #fff;
+      border: 1px solid rgba(123,29,46,0.18);
+      border-radius: 4px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.12); }
+    .contact-form textarea { min-height: 110px; resize: vertical; }
+    .contact-form button {
+      align-self: flex-start;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--maroon-dark);
+      color: rgba(245,232,192,0.65);
+      padding: 3rem 8% 1.5rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 2rem;
+    }
+    .footer-brand-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem; color: var(--gold-light);
+      margin-bottom: 0.8rem;
+    }
+    .footer-desc {
+      font-size: 0.8rem; line-height: 1.75;
+      margin-bottom: 1.2rem;
+    }
+    .footer-links h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem; color: var(--gold-light);
+      margin-bottom: 1rem;
+      letter-spacing: 0.1em;
+    }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a {
+      font-size: 0.78rem; color: rgba(245,232,192,0.55);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .social-row { display: flex; gap: 0.7rem; }
+    .soc-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: rgba(245,232,192,0.65);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .soc-btn:hover { background: rgba(201,168,76,0.15); border-color: var(--gold); color: var(--gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding-top: 1.2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.72rem;
+    }
+    .footer-bottom .heart { color: var(--maroon); }
+
+    /* ─── ANIMATIONS (scroll reveal) ─── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s, transform 0.7s; }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s, transform 0.7s; }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 72px; left: 0; right: 0;
+        background: rgba(15,5,2,0.97);
+        backdrop-filter: blur(20px);
+        padding: 2rem;
+        gap: 1.2rem;
+      }
+      .hamburger { display: flex; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img-stack { height: 320px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; height: 220px; }
+      .g-item:nth-child(5) { grid-column: span 2; }
+      .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 65px 6%; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .g-item:nth-child(1),
+      .g-item:nth-child(5) { grid-column: span 1; height: 220px; }
+      .about-stats { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="om">🪔</span>
+    Vishwakarma Mangal Karyalay
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-wash"></div>
+  <div class="hero-glass-strip"></div>
+  <div class="hero-ornament-line top"></div>
+  <div class="hero-ornament-line bot"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Est. 1998 &nbsp;·&nbsp; Nanded, Maharashtra</div>
+    <h1 class="hero-title">
+      Shree <span class="highlight">Vishwakarma</span>
+      Mangal Karyalay
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Perfect Place for Weddings, Engagements &amp; Special Events</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">✦ Book Now</a>
+      <a href="#gallery" class="btn-outline">View Gallery</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-stack reveal-left">
+      <div class="about-frame"></div>
+      <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80"
+           alt="Wedding Hall Interior" class="about-img-main" />
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500&q=80"
+           alt="Event Decoration" class="about-img-accent" />
+    </div>
+    <div class="reveal-right">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">A Legacy of<br>Celebrations & Joy</h2>
+      <div class="section-divider"></div>
+      <div class="about-text">
+        <p>Nestled in the heart of Nanded, Shree Vishwakarma Mangal Karyalay has been the most trusted venue for families celebrating life's most precious moments since 1998.</p>
+        <p>We blend timeless Indian tradition with modern elegance — offering a stunning space that transforms your vision into an unforgettable event. From intimate ceremonies to grand receptions, every occasion is curated with warmth and meticulous attention to detail.</p>
+        <p>Our team of dedicated professionals ensures every decoration, every meal, and every arrangement reflects the love and significance of your special day.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">25+</span>
+          <span class="stat-label">Years of Service</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">5K+</span>
+          <span class="stat-label">Events Hosted</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">2K+</span>
+          <span class="stat-label">Happy Families</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="centered reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title" style="color:var(--gold-light)">Our Premium Services</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="svc-icon">💍</span>
+      <div class="svc-title">Wedding Ceremonies</div>
+      <p class="svc-desc">Grand mandaps, floral arrangements, and a breathtaking setting for your most cherished day.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="svc-icon">💑</span>
+      <div class="svc-title">Engagement Events</div>
+      <p class="svc-desc">Intimate and elegant rings ceremony setups with vibrant décor and personal touches.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="svc-icon">🎂</span>
+      <div class="svc-title">Birthday Parties</div>
+      <p class="svc-desc">Themed décor, special lighting, and full catering for milestone celebrations of all ages.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="svc-icon">🏢</span>
+      <div class="svc-title">Corporate Events</div>
+      <p class="svc-desc">Professional setup for conferences, seminars, product launches, and award ceremonies.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="svc-icon">🎊</span>
+      <div class="svc-title">Reception Parties</div>
+      <p class="svc-desc">Lavish receptions with stage setups, lighting, music coordination, and fine dining.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="svc-icon">🪄</span>
+      <div class="svc-title">Custom Themes</div>
+      <p class="svc-desc">From royal Maharashtrian themes to modern luxury — we bring your dream event to life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div class="centered reveal">
+    <div class="section-tag">Visual Stories</div>
+    <h2 class="section-title">Our Gallery</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900&q=80" alt="Wedding Hall" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&q=80" alt="Mandap" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1522413452208-996ff3f3e740?w=600&q=80" alt="Decoration" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=600&q=80" alt="Venue" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1551803091-e20673f15770?w=600&q=80" alt="Flowers" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=600&q=80" alt="Lights" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1503455637927-730bce8583c0?w=600&q=80" alt="Ceremony" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+    <div class="g-item" onclick="openLB(this)">
+      <img src="https://images.unsplash.com/photo-1548324215-9133768d0052?w=600&q=80" alt="Banquet" />
+      <div class="g-overlay"><span>🔍</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLB()">
+  <span class="lb-close" onclick="closeLB()">✕</span>
+  <img id="lbImg" src="" alt="Gallery" />
+</div>
+
+<!-- ─── FACILITIES ─── -->
+<section id="facilities">
+  <div class="centered reveal">
+    <div class="section-tag">World-Class Amenities</div>
+    <h2 class="section-title">Our Facilities</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="fac-grid">
+    <div class="fac-card reveal">
+      <span class="fac-icon">❄️</span>
+      <div class="fac-title">Fully AC Hall</div>
+      <p class="fac-desc">Spacious air-conditioned halls with capacity for 200–2000 guests, perfectly climate-controlled.</p>
+    </div>
+    <div class="fac-card reveal">
+      <span class="fac-icon">🚗</span>
+      <div class="fac-title">Ample Parking</div>
+      <p class="fac-desc">Dedicated and secured parking space for 200+ vehicles including valet assistance.</p>
+    </div>
+    <div class="fac-card reveal">
+      <span class="fac-icon">🍽️</span>
+      <div class="fac-title">In-House Catering</div>
+      <p class="fac-desc">Authentic Maharashtrian cuisine and multi-cuisine options prepared by expert chefs.</p>
+    </div>
+    <div class="fac-card reveal">
+      <span class="fac-icon">🌸</span>
+      <div class="fac-title">Floral Decoration</div>
+      <p class="fac-desc">Stunning custom floral arrangements — mandap, stage, entrance, and table décor.</p>
+    </div>
+    <div class="fac-card reveal">
+      <span class="fac-icon">🎵</span>
+      <div class="fac-title">Sound & Lighting</div>
+      <p class="fac-desc">Professional-grade DJ systems, LED lighting rigs, and stage audio setups included.</p>
+    </div>
+    <div class="fac-card reveal">
+      <span class="fac-icon">📷</span>
+      <div class="fac-title">Photography Zone</div>
+      <p class="fac-desc">Designated backdrop areas and prop zones for beautiful pre and post-event photos.</p>
+    </div>
+    <div class="fac-card reveal">
+      <span class="fac-icon">🛗</span>
+      <div class="fac-title">Lift & Accessibility</div>
+      <p class="fac-desc">Wheelchair-friendly access, lift facilities, and senior-friendly amenities throughout.</p>
+    </div>
+    <div class="fac-card reveal">
+      <span class="fac-icon">🌿</span>
+      <div class="fac-title">Open Lawn Area</div>
+      <p class="fac-desc">Lush outdoor lawn for Haldi, Mehndi & outdoor ceremonies in natural surroundings.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials">
+  <div class="centered reveal">
+    <div class="section-tag">Happy Families</div>
+    <h2 class="section-title" style="color:var(--gold-light)">What Our Guests Say</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div style="overflow:hidden; margin: 0 -8%;">
+    <div class="testi-track">
+      <!-- Original set -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Everything was flawless — the decoration, the food, the staff. Our wedding day was truly magical. We couldn't have asked for a better venue.</p>
+        <div class="testi-name">Priya & Rahul Deshmukh</div>
+        <div class="testi-event">Wedding Reception • January 2024</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">The hall is magnificent and the team was so cooperative. They handled everything from décor to catering perfectly. Highly recommended!</p>
+        <div class="testi-name">Sneha & Vikram Kulkarni</div>
+        <div class="testi-event">Engagement Ceremony • March 2024</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">The mandap setup was breathtaking. Our guests kept complimenting the ambiance. The food was absolutely delicious and served warm. 10/10!</p>
+        <div class="testi-name">Anita Sharma</div>
+        <div class="testi-event">Wedding Ceremony • November 2023</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-quote">We organized our company annual day here and the setup was professional. Great sound system, AC hall, and spacious parking. Very satisfied.</p>
+        <div class="testi-name">Rajesh Patil</div>
+        <div class="testi-event">Corporate Event • August 2023</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">My daughter's 25th birthday was stunning! The team went above and beyond with the theme décor. Guests were amazed. Thank you so much!</p>
+        <div class="testi-name">Sunita Kale</div>
+        <div class="testi-event">Birthday Celebration • June 2024</div>
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Everything was flawless — the decoration, the food, the staff. Our wedding day was truly magical. We couldn't have asked for a better venue.</p>
+        <div class="testi-name">Priya & Rahul Deshmukh</div>
+        <div class="testi-event">Wedding Reception • January 2024</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">The hall is magnificent and the team was so cooperative. They handled everything from décor to catering perfectly. Highly recommended!</p>
+        <div class="testi-name">Sneha & Vikram Kulkarni</div>
+        <div class="testi-event">Engagement Ceremony • March 2024</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">The mandap setup was breathtaking. Our guests kept complimenting the ambiance. The food was absolutely delicious and served warm. 10/10!</p>
+        <div class="testi-name">Anita Sharma</div>
+        <div class="testi-event">Wedding Ceremony • November 2023</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★☆</div>
+        <p class="testi-quote">We organized our company annual day here and the setup was professional. Great sound system, AC hall, and spacious parking. Very satisfied.</p>
+        <div class="testi-name">Rajesh Patil</div>
+        <div class="testi-event">Corporate Event • August 2023</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">My daughter's 25th birthday was stunning! The team went above and beyond with the theme décor. Guests were amazed. Thank you so much!</p>
+        <div class="testi-name">Sunita Kale</div>
+        <div class="testi-event">Birthday Celebration • June 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Book Your Event</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info reveal-left">
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-val">Vishwakarma Mangal Karyalay,<br>Nanded, Maharashtra – 431601</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-val"><a href="tel:+919876543210">+91 98765 43210</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📧</div>
+          <div>
+            <div class="c-label">Email</div>
+            <div class="c-val"><a href="mailto:info@vishwakarmamangal.com">info@vishwakarmamangal.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">⏰</div>
+          <div>
+            <div class="c-label">Office Hours</div>
+            <div class="c-val">Mon – Sat: 9:00 AM – 8:00 PM</div>
+          </div>
+        </div>
+        <a class="whatsapp-btn" href="https://wa.me/919876543210?text=Hello!%20I%20want%20to%20book%20the%20hall." target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <form class="contact-form reveal-left" onsubmit="return false;">
+        <input type="text" placeholder="Your Full Name" required />
+        <input type="tel" placeholder="Phone Number" required />
+        <input type="text" placeholder="Event Type (Wedding / Engagement / Birthday...)" />
+        <input type="date" placeholder="Preferred Date" />
+        <textarea placeholder="Tell us about your event requirements..."></textarea>
+        <button type="submit" class="btn-primary" onclick="alert('Thank you! We will contact you shortly. ✨')">Send Enquiry ✦</button>
+      </form>
+    </div>
+
+    <div class="reveal-right">
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60424.01534524248!2d77.28194!3d19.09982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd1d2f4d86cf22f%3A0x6a8c7f39ea5a3a7a!2sNanded%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1700000000000"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div style="margin-top:1.5rem; padding:1.5rem; background:#fff; border-radius:6px; border-left:3px solid var(--gold); box-shadow:0 4px 20px rgba(0,0,0,0.06);">
+        <div style="font-family:'Cinzel',serif; color:var(--maroon-dark); font-size:0.9rem; margin-bottom:0.5rem;">🎊 Booking Note</div>
+        <p style="font-size:0.8rem; color:var(--text-mid); line-height:1.7;">Advance bookings recommended, especially for peak wedding season (November–February). We hold dates on a first-come, first-served basis. Contact us early to secure your preferred date.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">🪔 Shree Vishwakarma Mangal Karyalay</div>
+      <p class="footer-desc">Celebrating love and life's most precious milestones for over 25 years. Your joy is our tradition.</p>
+      <div class="social-row">
+        <a class="soc-btn" href="#" title="Facebook">f</a>
+        <a class="soc-btn" href="#" title="Instagram">📸</a>
+        <a class="soc-btn" href="#" title="YouTube">▶</a>
+        <a class="soc-btn" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Events We Host</h4>
+      <ul>
+        <li><a href="#">Weddings</a></li>
+        <li><a href="#">Engagements</a></li>
+        <li><a href="#">Birthday Parties</a></li>
+        <li><a href="#">Corporate Events</a></li>
+        <li><a href="#">Reception Parties</a></li>
+        <li><a href="#">Naming Ceremonies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Shree Vishwakarma Mangal Karyalay. All rights reserved.</span>
+    <span>Made with <span class="heart">♥</span> in Nanded</span>
+  </div>
+</footer>
+
+<!-- ─── JAVASCRIPT ─── -->
+<script>
+  /* NAV scroll effect */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('#navLinks a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
+  );
+
+  /* Scroll Reveal */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  /* Lightbox */
+  function openLB(el) {
+    const src = el.querySelector('img').src;
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+</script>
+
+</body>
+</html>
